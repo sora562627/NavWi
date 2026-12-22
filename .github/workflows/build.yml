@@ -25,6 +25,7 @@ jobs:
             echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/icon_bg"/><foreground android:drawable="@drawable/icon_fg"/></adaptive-icon>' > $R/mipmap-anydpi-v26/app_icon.xml
             sed -i 's|<application |<application android:icon="@mipmap/app_icon" |' $M
           fi
+          if [ -f only.mp3 ]; then mkdir -p $R/raw; cp only.mp3 $R/raw/only.mp3; fi
           gradle -p NavStyle assembleDebug
           cp NavStyle/app/build/outputs/apk/debug/app-debug.apk NavWi.apk
       - uses: actions/upload-artifact@v4

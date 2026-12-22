@@ -14,11 +14,15 @@ jobs:
       - run: |
           unzip NavStyle.zip
           M=NavStyle/app/src/main/AndroidManifest.xml
+          R=NavStyle/app/src/main/res
           sed -i "s|android:label=\"NavStyle\"|android:label=\"$APP_NAME\"|" $M
           sed -i "s|\"NavStyle\", 30|\"$APP_NAME\", 30|" NavStyle/app/src/main/java/com/me/navstyle/MainActivity.java
           if [ -f icon.png ]; then
-            mkdir -p NavStyle/app/src/main/res/mipmap-xxxhdpi
-            cp icon.png NavStyle/app/src/main/res/mipmap-xxxhdpi/app_icon.png
+            mkdir -p $R/drawable-nodpi $R/drawable $R/mipmap-anydpi-v26 $R/values
+            cp icon.png $R/drawable-nodpi/icon_art.png
+            echo '<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/icon_art" android:inset="17%"/>' > $R/drawable/icon_fg.xml
+            echo '<resources><color name="icon_bg">#FFFFFF</color></resources>' > $R/values/icon.xml
+            echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/icon_bg"/><foreground android:drawable="@drawable/icon_fg"/></adaptive-icon>' > $R/mipmap-anydpi-v26/app_icon.xml
             sed -i 's|<application |<application android:icon="@mipmap/app_icon" |' $M
           fi
           gradle -p NavStyle assembleDebug

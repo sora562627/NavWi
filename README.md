@@ -1,5 +1,4 @@
 # NavWi
-# NavWi
 
 NavWi is an LSPosed module that lets you customise your Android navigation bar and back gesture icon, including with your own images.
 
